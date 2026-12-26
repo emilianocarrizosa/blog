@@ -1,0 +1,19 @@
+title: Emiliano Carrizosa
+tagline: Notes on tech, work and philosophy. New York City.
+description: Emiliano Carrizosa writes about tech, work and philosophy from New York City. Computer science graduate, CompTIA A+ certified, working toward IT support and application security.
+url: https://emilianocar.com
+author: Emiliano Carrizosa
+email: emiliano.carrizosa@proton.me
+linkedin: https://linkedin.com/in/emilianocar
+resume: /resume/Emiliano_Carrizosa_Resume.pdf
+categories_list: [Tech, Work, Philosophy]
+timezone: America/New_York
+future: true
+permalink: /blog/:year/:month/:title/
+plugins: [jekyll-feed, jekyll-sitemap, jekyll-redirect-from]
+feed:
+  path: /feed.xml
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post, section: Blog }
+exclude: [README.md]

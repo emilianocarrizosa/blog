@@ -1,0 +1,6 @@
+---
+layout: default
+---
+<p class="back"><a href="{{ '/blog/' | relative_url }}">&laquo; Back to all posts</a></p>
+<h1>{{ page.title }}</h1>
+{% assign list = site.categories[page.title] %}{% if list.size > 0 %}{% include posts.html posts=list %}{% else %}<p>Nothing here yet.</p>{% endif %}

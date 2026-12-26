@@ -1,0 +1,81 @@
+media:
+  input: images/posts
+  output: /images/posts
+content:
+  - name: posts
+    label: Blog posts
+    type: collection
+    path: _posts
+    filename: '{year}-{month}-{day}-{primary}.md'
+    view:
+      fields: [title, category, date]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - name: date
+        label: Date
+        type: date
+        required: true
+        options:
+          time: true
+          timezone: America/New_York
+          format: "yyyy-MM-dd'T'HH:mm:ssXXX"
+      - name: category
+        label: Category
+        type: select
+        required: true
+        options:
+          values: [Tech, Work, Philosophy]
+      - { name: image, label: Image (optional), type: image }
+      - { name: image_alt, label: Describe the image, type: string, description: One short sentence for people who cannot see it. }
+      - { name: caption, label: Caption (optional), type: string }
+      - { name: body, label: Post, type: rich-text }
+  - name: currently
+    label: Currently box
+    type: file
+    path: _data/currently.yml
+    fields:
+      - { name: away, label: Away message, type: string }
+      - { name: reading, label: Reading, type: string, description: Leave any of these empty to hide it. }
+      - { name: listening, label: Listening to, type: string }
+      - { name: song_link, label: Song link (optional), type: string, description: "Paste a YouTube, Spotify or Bandcamp link. Left empty, the Play button searches YouTube for the song." }
+      - { name: working, label: Working on, type: string }
+  - name: links
+    label: Links page
+    type: file
+    path: _data/links.yml
+    fields:
+      - name: sites
+        label: Links
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Name, type: string, required: true }
+          - { name: url, label: Address, type: string, required: true }
+          - { name: why, label: Why you like it, type: string }
+  - name: mixtape
+    label: Mixtape
+    type: file
+    path: _data/mixtape.yml
+    fields:
+      - { name: name, label: Name, type: string, required: true }
+      - name: side_a
+        label: Side A
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Song, type: string, required: true }
+          - { name: artist, label: Artist, type: string, required: true }
+          - { name: link, label: YouTube link, type: string, description: The picture comes from the video by itself. }
+      - name: side_b
+        label: Side B
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Song, type: string, required: true }
+          - { name: artist, label: Artist, type: string, required: true }
+          - { name: link, label: YouTube link, type: string, description: The picture comes from the video by itself. }

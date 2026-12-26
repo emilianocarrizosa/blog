@@ -1,0 +1,13 @@
+---
+layout: default
+title: Links
+section: Links
+permalink: /links/
+sitemap: false
+description: Sites and people worth your time.
+---
+<h1>Links</h1>
+<p>Sites and people worth your time.</p>
+{% if site.data.links.sites.size > 0 %}<ul>
+{% for l in site.data.links.sites %}<li><a href="{{ l.url | escape }}">{{ l.name | escape }}</a>{% if l.why and l.why != "" %}<br>{{ l.why | escape }}{% endif %}</li>
+{% endfor %}</ul>{% else %}<p>Nothing here yet.</p>{% endif %}

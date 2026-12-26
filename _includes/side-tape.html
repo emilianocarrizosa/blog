@@ -1,0 +1,6 @@
+<section class="side">
+<h2 class="day">{{ include.name }}</h2>
+<ol>
+{% for s in include.songs %}{% assign id = "" %}{% if s.link and s.link != "" %}{% assign u = s.link | strip %}{% if u contains "youtu" %}{% assign id = u | replace: "youtu.be/", "?v=" | replace: "/shorts/", "?v=" | replace: "/embed/", "?v=" | replace: "&v=", "?v=" | split: "?v=" %}{% if id.size > 1 %}{% assign id = id[1] | split: "&" | first | split: "?" | first | split: "/" | first | split: "#" | first %}{% if id.size != 11 %}{% assign id = "" %}{% endif %}{% else %}{% assign id = "" %}{% endif %}{% endif %}{% else %}{% assign q = s.artist | append: " " | append: s.title | url_encode %}{% assign u = "https://www.youtube.com/results?search_query=" | append: q %}{% endif %}<li><a class="cover" href="{{ u | escape }}" target="_blank" rel="noopener noreferrer" aria-label="Play {{ s.title | escape }} by {{ s.artist | escape }} (opens a new tab)">{% if id != "" %}<img src="https://i.ytimg.com/vi/{{ id | escape }}/mqdefault.jpg" alt="" width="128" height="72" loading="lazy" referrerpolicy="no-referrer">{% endif %}</a><span><b>{{ s.title | escape }}</b><br>{{ s.artist | escape }}</span></li>
+{% endfor %}</ol>
+</section>

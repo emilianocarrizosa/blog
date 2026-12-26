@@ -1,0 +1,13 @@
+---
+layout: default
+title: Mixtape
+section: Mixtape
+permalink: /mixtape/
+description: A few songs I keep going back to.
+---
+{% assign t = site.data.mixtape %}<h1>Mixtape: {{ t.name | escape }}</h1>
+<p>A few songs I keep going back to.</p>
+<div class="tape">
+{% include side-tape.html name="Side A" songs=t.side_a %}
+{% include side-tape.html name="Side B" songs=t.side_b %}
+</div>

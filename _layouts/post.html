@@ -1,0 +1,16 @@
+---
+layout: default
+---
+<p class="back"><a href="{{ '/blog/' | relative_url }}">&laquo; Back to all posts</a></p>
+<p class="day">{{ page.date | date: "%A, %B %-d, %Y" }}</p>
+<article class="post">
+<h1>{{ page.title | escape }}</h1>
+{% if page.image and page.image != "" %}<figure>
+<img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | escape }}">
+{% if page.caption and page.caption != "" %}<figcaption>{{ page.caption | escape }}</figcaption>{% endif %}
+</figure>{% endif %}
+{{ content }}
+{% include meta.html post=page %}
+</article>
+<p class="reply"><a href="mailto:{{ site.email }}?subject={{ page.title | prepend: 'Re: ' | uri_escape }}">Email me a reply</a></p>
+<p class="more">{% if page.previous %}Next post: <a href="{{ page.previous.url | relative_url }}">{{ page.previous.title | escape }} &raquo;</a>{% endif %}{% if page.previous and page.next %}<br>{% endif %}{% if page.next %}Previous post: <a href="{{ page.next.url | relative_url }}">&laquo; {{ page.next.title | escape }}</a>{% endif %}</p>
