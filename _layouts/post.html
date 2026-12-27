@@ -1,16 +1,7 @@
 ---
 layout: default
 ---
-<p class="back"><a href="{{ '/blog/' | relative_url }}">&laquo; Back to all posts</a></p>
-<p class="day">{{ page.date | date: "%A, %B %-d, %Y" }}</p>
-<article class="post">
-<h1>{{ page.title | escape }}</h1>
-{% if page.image and page.image != "" %}<figure>
-<img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | escape }}">
-{% if page.caption and page.caption != "" %}<figcaption>{{ page.caption | escape }}</figcaption>{% endif %}
-</figure>{% endif %}
+{% if page.timeline and page.timeline != "" %}{% if page.timeline == "lessons" %}{% include lessons.html %}{% else %}{% include jobs.html %}{% endif %}{% elsif page.project and page.project != "" %}<main id="main" data-in="0"><section class="duo"><div class="rb"><p class="kkn">Side project | {{ page.date | date: "%B %-d, %Y" }}</p><h1 class="lhn">{{ page.title | escape }}</h1>{{ content }}</div></section>
+{% include switch.html %}<p class="bk"><a href="/side-projects/" class="ln3">Back to Side projects</a></p></main>{% else %}{% assign night = false %}{% if site.after5 contains page.category %}{% assign night = true %}{% endif %}{% capture fig %}{% if page.image and page.image != "" %}<figure class="fig"><img src="{{ page.image }}" alt="{{ page.image_alt | escape }}" class="full">{% if page.caption and page.caption != "" %}<figcaption>{{ page.caption | escape }}</figcaption>{% endif %}</figure>{% endif %}{% endcapture %}<main id="main" class="{% if night %}bxn{% else %}bxd{% endif %}"{% if night %} data-in="0"{% endif %}><article class="art"><p class="{% if night %}kkn{% else %}kk{% endif %}">{{ page.category }} | {{ page.date | date: "%B %-d, %Y" }}</p><h1 class="{% if night %}ptn{% else %}pt{% endif %}">{{ page.title | escape }}</h1>{% unless page.image_last %}{{ fig }}{% endunless %}<div class="prose{% if page.big %} huge{% endif %}">
 {{ content }}
-{% include meta.html post=page %}
-</article>
-<p class="reply"><a href="mailto:{{ site.email }}?subject={{ page.title | prepend: 'Re: ' | uri_escape }}">Email me a reply</a></p>
-<p class="more">{% if page.previous %}Next post: <a href="{{ page.previous.url | relative_url }}">{{ page.previous.title | escape }} &raquo;</a>{% endif %}{% if page.previous and page.next %}<br>{% endif %}{% if page.next %}Previous post: <a href="{{ page.next.url | relative_url }}">&laquo; {{ page.next.title | escape }}</a>{% endif %}</p>
+</div>{% if page.image_last %}{{ fig }}{% endif %}<p class="p">{% if night %}{% case page.category %}{% when "Style" %}<a href="/style/" class="ln2">Back to Style</a>{% when "Side projects" %}<a href="/side-projects/" class="ln2">Back to Side projects</a>{% else %}<a href="/philosophy/" class="ln2">Back to Philosophy</a>{% endcase %}{% else %}<a href="/blog/" class="ld">Back to all posts</a>{% endif %}</p></article></main>{% endif %}

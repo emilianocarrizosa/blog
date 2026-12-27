@@ -1,9 +1,9 @@
+{% assign night = false %}{% if page.mode == "night" or site.after5 contains page.category %}{% assign night = true %}{% endif %}{% assign section = page.section %}{% if page.category %}{% if night %}{% assign section = page.category %}{% else %}{% assign section = "Blog" %}{% endif %}{% endif -%}
 <!doctype html>
 <!--
 
   Hi. You clicked View Source, so we'd probably get along.
 
-  No scripts in here, just HTML and one stylesheet.
   If you find a mistake, or just want to say hello:
   {{ site.email }}
 
@@ -14,7 +14,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{% assign desc = site.description %}{% if page.excerpt %}{% assign desc = page.excerpt | strip_html | normalize_whitespace | truncate: 160 %}{% elsif page.description %}{% assign desc = page.description %}{% endif -%}
+{% assign desc = site.description %}{% if page.description %}{% assign desc = page.description %}{% endif -%}
 {% assign ttl = site.title %}{% if page.title and page.url != "/" %}{% assign ttl = page.title | append: " | " | append: site.title %}{% endif -%}
 {% assign share = "/images/share.png" %}{% if page.image and page.image != "" %}{% assign share = page.image %}{% endif -%}
 <title>{{ ttl | escape }}</title>
@@ -27,42 +27,35 @@
 <meta property="og:url" content="{{ page.url | absolute_url }}">
 <meta property="og:image" content="{{ share | absolute_url }}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1f4f86">
-<link rel="icon" href="{{ '/favicon.png' | relative_url }}" type="image/png">
-<link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }}" href="{{ '/feed.xml' | relative_url }}">
-<link rel="stylesheet" href="{{ '/css/style.css' | relative_url }}">
+<meta name="theme-color" content="{% if night %}#04090a{% else %}#0d2352{% endif %}">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }}" href="/feed.xml">
+<link rel="preload" href="/css/roboto-condensed-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/base.css?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="/css/{% if night %}night{% else %}day{% endif %}.css?v={{ site.time | date: '%s' }}">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="page">
-<header>
-{% if page.url == "/" %}<h1 class="name">{{ site.title }}</h1>{% else %}<p class="name"><a href="{{ '/' | relative_url }}">{{ site.title }}</a></p>{% endif %}
-<p class="tagline">{{ site.tagline }}</p>
-</header>
-<nav aria-label="Main">
-<a href="{{ '/' | relative_url }}"{% if page.section == "Home" %} aria-current="page"{% endif %}>Home</a>
-<a href="{{ '/blog/' | relative_url }}"{% if page.section == "Blog" %} aria-current="page"{% endif %}>Blog</a>
-<a href="{{ '/projects/' | relative_url }}"{% if page.section == "Projects" %} aria-current="page"{% endif %}>Projects</a>
-<a href="{{ '/#experience' | relative_url }}">Experience</a>
-<a href="{{ site.resume | relative_url }}">Résumé</a>
-<a href="{{ '/#contact' | relative_url }}">Contact</a>
-</nav>
-{% if page.section == "Home" %}{% include intro.html %}
-{% endif %}<div class="cols">
-<main id="main">
+<div class="{% if night %}rootn{% else %}root{% endif %}" data-m="page"><div class="tin"><span>New York City. <span id="today">{{ site.time | date: "%A, %B %-d, %Y" }}</span></span><span>Status: {% if night %}<b>Off the clock</b><a href="/" class="ck">Clock back in</a>{% else %}<b>At the desk</b>{% endif %}</span></div>
+<div class="page"><header class="{% if night %}headn{% else %}head{% endif %}" data-m="head">{% if night %}{% assign tone = "" %}{% if page.url != "/after5/" %}{% case section %}{% when "Style" %}{% assign tone = "Style" %}{% when "Side projects" %}{% assign tone = "Side" %}{% when "Philosophy and life" %}{% assign tone = "Philosophy" %}{% endcase %}{% endif %}<div class="lay" data-m="far"></div><div class="lay" data-m="near"></div><div class="lay" data-m="tone"{% if tone != "" %} data-tone="{{ tone }}"{% endif %}></div>{% endif %}<p class="{% if night %}h1n{% else %}h1{% endif %}"><a href="{% if night %}/after5/{% else %}/{% endif %}" style="display: block">{% include logo.svg %}</a></p><div class="{% if night %}ntg{% else %}tg{% endif %}">{% if night %}Style, side projects, philosophy and life{% else %}Notes on tech, work and people{% endif %}</div></header>
+<nav aria-label="Main" class="nav">
+{% if night %}<a href="/after5/" class="{% if section == "Home" %}nnc{% else %}nn{% endif %}"{% if section == "Home" %} aria-current="page"{% endif %} data-m="press">Home</a>
+<a href="/style/" class="{% if section == "Style" %}nnc{% else %}nn{% endif %}"{% if section == "Style" %} aria-current="page"{% endif %} data-m="press">Style</a>
+<a href="/side-projects/" class="{% if section == "Side projects" %}nnc{% else %}nn{% endif %}"{% if section == "Side projects" %} aria-current="page"{% endif %} data-m="press">Side projects</a>
+<a href="/philosophy/" class="{% if section == "Philosophy and life" %}nnc{% else %}nn{% endif %}"{% if section == "Philosophy and life" %} aria-current="page"{% endif %} data-m="press">Philosophy and life</a>
+<a href="/mixtape/" class="{% if section == "Mixtape" %}nnc{% else %}nn{% endif %}"{% if section == "Mixtape" %} aria-current="page"{% endif %} data-m="press">Mixtape</a>
+{% else %}<a href="/" class="{% if section == "Home" %}nc{% else %}n{% endif %}"{% if section == "Home" %} aria-current="page"{% endif %}>Home</a>
+<a href="/blog/" class="{% if section == "Blog" %}nc{% else %}n{% endif %}"{% if section == "Blog" %} aria-current="page"{% endif %}>Blog</a>
+<a href="/projects/" class="{% if section == "Projects" %}nc{% else %}n{% endif %}"{% if section == "Projects" %} aria-current="page"{% endif %}>Projects</a>
+<a href="/experience/" class="{% if section == "Experience" %}nc{% else %}n{% endif %}"{% if section == "Experience" %} aria-current="page"{% endif %}>Experience</a>
+<a href="{{ site.resume }}" class="{% if section == "Résumé" %}nc{% else %}n{% endif %}"{% if section == "Résumé" %} aria-current="page"{% endif %}>Résumé</a>
+<a href="/contact/" class="{% if section == "Contact" %}nc{% else %}n{% endif %}"{% if section == "Contact" %} aria-current="page"{% endif %}>Contact</a>
+{% endif %}</nav>
 {{ content }}
-</main>
-<aside>
-{% if page.section == "Home" %}{% include side-home.html %}{% else %}{% include side.html %}{% endif %}
-</aside>
-</div>
-<footer>
-<a href="{{ '/' | relative_url }}">Home</a> | <a href="{{ '/blog/' | relative_url }}">Blog</a> | <a href="{{ '/projects/' | relative_url }}">Projects</a> | <a href="{{ site.resume | relative_url }}">Résumé</a> | <a href="{{ '/feed.xml' | relative_url }}">RSS</a> | <a href="{{ '/mixtape/' | relative_url }}">Mixtape</a>{% if site.data.links.sites.size > 0 %} | <a href="{{ '/links/' | relative_url }}">Links</a>{% endif %}<br>
-&copy; {{ site.time | date: "%Y" }} {{ site.title }}, New York, NY<br>
-Last updated {{ site.time | date: "%B %-d, %Y" }}. {% if page.section == "Mixtape" %}No JavaScript. Song pictures on this page come from YouTube.{% else %}No JavaScript, no cookies, no trackers.{% endif %}{% if page.section == "Home" %}<br>
-On a 56k modem, this page loads in about 5 seconds, not counting blog photos.{% endif %}
-<div class="badges"><a href="{{ '/feed.xml' | relative_url }}">RSS<br>feed</a><span>No<br>JavaScript</span><span lang="es">Hecho<br>en NYC</span></div>
-</footer>
-</div>
+<footer class="ft"><span>&copy; {{ site.time | date: "%Y" }} {{ site.title }}, New York, NY | <a href="/feed.xml" class="fl">RSS</a> | Hecho en NYC</span>{% if night %}<span>I will never email you asking for money. That's a scam!</span>{% endif %}</footer></div></div>
+<script>
+document.getElementById("today").textContent=new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric",timeZone:"America/New_York"});
+document.querySelectorAll(".pd").forEach(function(d){d.addEventListener("toggle",function(){var f=d.querySelector("iframe");if(d.open)f.src=f.dataset.src;else f.removeAttribute("src")})});
+</script>
 </body>
 </html>

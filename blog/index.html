@@ -2,9 +2,9 @@
 layout: default
 title: Blog
 section: Blog
-description: What I am learning, what work has taught me, and questions I can't leave alone.
-redirect_from: [/writing.html]
+redirect_from: [/writing.html, /blog/tech/, /blog/work/, /blog/archive/]
 ---
-<h1>Blog</h1>
-<p>What I am learning, what work has taught me, and questions I can't leave alone.</p>
-{% include posts.html posts=site.posts %}
+{% assign day = "" | split: "" %}{% for p in site.posts %}{% unless site.after5 contains p.category %}{% assign day = day | push: p %}{% endunless %}{% endfor %}
+<main id="main" class="bxd"><h1 class="pt">Blog</h1><p class="sub">Umm this is kinda awkward, something is supposed to go here but until we get issued neuralinks... im still working on this... come back later plz... :)</p>
+{% assign d = "" %}{% for p in day %}{% assign x = p.date | date: "%B %-d, %Y" %}{% if x != d %}{% unless forloop.first %}<div data-m="gap"></div>{% endunless %}<p class="day">{{ x }}</p>{% assign d = x %}{% endif %}{% assign txt = p.summary %}{% if txt == nil or txt == "" %}{% assign txt = p.excerpt | strip_html | strip %}{% endif %}<article class="it"><div class="itc">{{ p.category }}</div><div class="itb"><h2 class="h2"><a href="{{ p.url }}" class="tl">{{ p.title | escape }}</a></h2>{% if txt != "" %}<p class="p">{{ txt }}</p>{% endif %}</div></article>
+{% endfor %}</main>

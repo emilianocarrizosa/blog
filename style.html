@@ -1,0 +1,9 @@
+---
+layout: default
+title: Style
+section: Style
+mode: night
+permalink: /style/
+---
+<main id="main" data-in="0"><section class="sh"><h1 class="ptn">Style</h1></section>{% for p in site.posts %}{% if p.category == "Style" %}{% assign txt = p.summary %}{% if txt == nil or txt == "" %}{% assign txt = p.excerpt | strip_html | strip %}{% endif %}<article class="psr" data-cat="Style"><div class="psb"><h2 class="ptn"><a href="{{ p.url }}" class="tln">{{ p.title | escape }}</a></h2><p class="byn">{{ p.date | date: "%B %-d, %Y" }}</p>{% if txt != "" %}<p class="awk">{{ txt }}</p>{% endif %}</div>{% if p.image and p.image != "" %}<div class="psi"><img src="{{ p.image }}" alt="{{ p.image_alt | escape }}" class="full"></div>{% endif %}</article>
+{% endif %}{% endfor %}</main>

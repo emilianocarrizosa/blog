@@ -26,37 +26,32 @@ content:
           format: "yyyy-MM-dd'T'HH:mm:ssXXX"
       - name: category
         label: Category
+        description: Tech and Work go on the 9 to 5 side. The other three go in After 5.
         type: select
         required: true
         options:
-          values: [Tech, Work, Philosophy]
+          values: [Tech, Work, Style, Side projects, Philosophy and life]
       - { name: image, label: Image (optional), type: image }
       - { name: image_alt, label: Describe the image, type: string, description: One short sentence for people who cannot see it. }
       - { name: caption, label: Caption (optional), type: string }
+      - { name: summary, label: Short text for lists (optional), type: text, description: Left empty, the first paragraph of the post shows. }
+      - { name: thumb, label: Picture for lists (optional), type: image, description: Left empty, the image above shows. }
+      - { name: thumb_alt, label: Describe the list picture, type: string }
       - { name: body, label: Post, type: rich-text }
+      - { name: timeline, type: string, hidden: true }
+      - { name: project, type: string, hidden: true }
+      - { name: big, type: boolean, hidden: true }
+      - { name: image_last, type: boolean, hidden: true }
+      - { name: rank, type: number, hidden: true }
+      - { name: redirect_from, type: string, list: true, hidden: true }
   - name: currently
-    label: Currently box
+    label: Right now box
     type: file
     path: _data/currently.yml
     fields:
-      - { name: away, label: Away message, type: string }
-      - { name: reading, label: Reading, type: string, description: Leave any of these empty to hide it. }
-      - { name: listening, label: Listening to, type: string }
-      - { name: song_link, label: Song link (optional), type: string, description: "Paste a YouTube, Spotify or Bandcamp link. Left empty, the Play button searches YouTube for the song." }
-      - { name: working, label: Working on, type: string }
-  - name: links
-    label: Links page
-    type: file
-    path: _data/links.yml
-    fields:
-      - name: sites
-        label: Links
-        type: object
-        list: true
-        fields:
-          - { name: name, label: Name, type: string, required: true }
-          - { name: url, label: Address, type: string, required: true }
-          - { name: why, label: Why you like it, type: string }
+      - { name: working, label: Working on, type: string, description: Leave any of these empty to hide it. }
+      - { name: reading, label: Reading, type: string }
+      - { name: wearing, label: Wearing, type: string }
   - name: mixtape
     label: Mixtape
     type: file
@@ -70,7 +65,7 @@ content:
         fields:
           - { name: title, label: Song, type: string, required: true }
           - { name: artist, label: Artist, type: string, required: true }
-          - { name: link, label: YouTube link, type: string, description: The picture comes from the video by itself. }
+          - { name: link, label: YouTube link, type: string, description: The player and its picture come from the link by itself. }
       - name: side_b
         label: Side B
         type: object
@@ -78,4 +73,4 @@ content:
         fields:
           - { name: title, label: Song, type: string, required: true }
           - { name: artist, label: Artist, type: string, required: true }
-          - { name: link, label: YouTube link, type: string, description: The picture comes from the video by itself. }
+          - { name: link, label: YouTube link, type: string, description: The player and its picture come from the link by itself. }

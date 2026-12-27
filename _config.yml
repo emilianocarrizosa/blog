@@ -6,7 +6,7 @@ author: Emiliano Carrizosa
 email: emiliano.carrizosa@proton.me
 linkedin: https://linkedin.com/in/emilianocar
 resume: /resume/Emiliano_Carrizosa_Resume.pdf
-categories_list: [Tech, Work, Philosophy]
+after5: [Style, Side projects, Philosophy and life]
 timezone: America/New_York
 future: true
 permalink: /blog/:year/:month/:title/
@@ -17,3 +17,6 @@ defaults:
   - scope: { path: "", type: posts }
     values: { layout: post, section: Blog }
 exclude: [README.md]
+kramdown:
+  smart_quotes: "apos,apos,quot,quot"
+  typographic_symbols: { hellip: "...", mdash: "—", ndash: "–", laquo: "<<", raquo: ">>", laquo_space: "<< ", raquo_space: " >>" }

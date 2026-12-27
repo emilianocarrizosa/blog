@@ -2,12 +2,7 @@
 layout: default
 title: Mixtape
 section: Mixtape
+mode: night
 permalink: /mixtape/
-description: A few songs I keep going back to.
 ---
-{% assign t = site.data.mixtape %}<h1>Mixtape: {{ t.name | escape }}</h1>
-<p>A few songs I keep going back to.</p>
-<div class="tape">
-{% include side-tape.html name="Side A" songs=t.side_a %}
-{% include side-tape.html name="Side B" songs=t.side_b %}
-</div>
+<section class="deck" aria-label="Listening to" data-in="0"><div class="dkr"><div class="dkl">{% include player.html %}</div></div><figure class="tvb"><img src="/images/site/my-kitchen.jpg" alt="A TV and a laptop both showing a Liked Songs playlist" class="full"><figcaption class="tvc">My Kitchen</figcaption></figure></div></section><main id="main" data-in="1"><h1 class="skip">Mixtape</h1>{% assign t = site.data.mixtape %}<section class="mx"><h2 class="h2n">Side A</h2><div class="mxr">{% for s in t.side_a %}{% include song.html title=s.title artist=s.artist link=s.link %}{% endfor %}</div></section><section class="mx"><h2 class="h2n">Side B</h2><div class="mxr">{% for s in t.side_b %}{% include song.html title=s.title artist=s.artist link=s.link %}{% endfor %}</div></section></main>
