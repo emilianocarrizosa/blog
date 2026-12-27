@@ -1,5 +1,5 @@
 ---
-title: "Why I moved my training app off the web"
+title: "Taking the Visitors Center training app offline"
 date: 2026-12-26T12:00:00-05:00
 category: Tech
 ---
