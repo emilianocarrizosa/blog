@@ -10,13 +10,13 @@
   Emiliano
 
 -->
-<html lang="en">
+{% assign es = false %}{% if page.lang == "es" %}{% assign es = true %}{% endif %}<html lang="{% if es %}es{% else %}en{% endif %}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {% assign desc = site.description %}{% if page.description %}{% assign desc = page.description %}{% endif -%}
 {% assign ttl = site.title %}{% if page.title and page.url != "/" %}{% assign ttl = page.title | append: " | " | append: site.title %}{% endif -%}
-{% assign share = "/images/share.png" %}{% if page.image and page.image != "" %}{% assign share = page.image %}{% endif -%}
+{% assign share = "/images/share.png" %}{% if night %}{% assign share = "/images/share-night.jpg" %}{% endif %}{% if page.image and page.image != "" %}{% assign share = page.image %}{% endif -%}
 <title>{{ ttl | escape }}</title>
 <meta name="description" content="{{ desc | escape }}">
 <link rel="canonical" href="{{ page.url | absolute_url }}">
@@ -28,7 +28,7 @@
 <meta property="og:image" content="{{ share | absolute_url }}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="{% if night %}#04090a{% else %}#0d2352{% endif %}">
-<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="icon" href="/favicon{% if night %}-night{% endif %}.png" type="image/png">
 <link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }}" href="/feed.xml">
 <link rel="preload" href="/css/roboto-condensed-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/base.css?v={{ site.time | date: '%s' }}">
@@ -36,9 +36,21 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="{% if night %}rootn{% else %}root{% endif %}" data-m="page"><div class="tin"><span>New York City. <span id="today">{{ site.time | date: "%A, %B %-d, %Y" }}</span></span><span>Status: {% if night %}<b>Off the clock</b><a href="/" class="ck">Clock back in</a>{% else %}<b>At the desk</b>{% endif %}</span></div>
+<div class="{% if night %}rootn{% else %}root{% endif %}" data-m="page"><div class="tin"><span>New York City. <span id="today">{{ site.time | date: "%A, %B %-d, %Y" }}</span>{% if night %}<span id="wx"></span>{% endif %}</span><span>{% if es %}Estado{% else %}Status{% endif %}: <b id="st" data-on="{% if es %}En mi escritorio{% else %}At the desk{% endif %}" data-off="{% if es %}Fuera de turno{% else %}Off the clock{% endif %}">{% if night %}{% if es %}Fuera de turno{% else %}Off the clock{% endif %}{% else %}{% if es %}En mi escritorio{% else %}At the desk{% endif %}{% endif %}</b>{% if night %}<a href="{% if es %}/es/{% else %}/{% endif %}" class="ck">{% if es %}Volver al turno{% else %}Clock back in{% endif %}</a>{% endif %}{% if site.spanish and page.other %}<a href="{{ page.other }}" class="lg" hreflang="{% if es %}en{% else %}es{% endif %}" lang="{% if es %}en{% else %}es{% endif %}">{% if es %}English{% else %}Español{% endif %}</a>{% endif %}</span></div>
 <div class="page"><header class="{% if night %}headn{% else %}head{% endif %}" data-m="head">{% if night %}{% assign tone = "" %}{% if page.url != "/after5/" %}{% case section %}{% when "Style" %}{% assign tone = "Style" %}{% when "Side projects" %}{% assign tone = "Side" %}{% when "Philosophy and life" %}{% assign tone = "Philosophy" %}{% endcase %}{% endif %}<div class="lay" data-m="far"></div><div class="lay" data-m="near"></div><div class="lay" data-m="tone"{% if tone != "" %} data-tone="{{ tone }}"{% endif %}></div>{% endif %}<p class="{% if night %}h1n{% else %}h1{% endif %}"><a href="{% if night %}/after5/{% else %}/{% endif %}" style="display: block">{% include logo.svg %}</a></p><div class="{% if night %}ntg{% else %}tg{% endif %}">{% if night %}Style, side projects, philosophy and life{% else %}Notes on tech, work and people{% endif %}</div></header>
-<nav aria-label="Main" class="nav">
+{% if es %}<nav aria-label="Principal" class="nav">
+{% if night %}<a href="/es/after5/" class="{% if section == "Home" %}nnc{% else %}nn{% endif %}"{% if section == "Home" %} aria-current="page"{% endif %} data-m="press">Inicio</a>
+<a href="/style/" class="{% if section == "Style" %}nnc{% else %}nn{% endif %}"{% if section == "Style" %} aria-current="page"{% endif %} data-m="press">Estilo</a>
+<a href="/side-projects/" class="{% if section == "Side projects" %}nnc{% else %}nn{% endif %}"{% if section == "Side projects" %} aria-current="page"{% endif %} data-m="press">Proyectos personales</a>
+<a href="/philosophy/" class="{% if section == "Philosophy and life" %}nnc{% else %}nn{% endif %}"{% if section == "Philosophy and life" %} aria-current="page"{% endif %} data-m="press">Filosofía y vida</a>
+<a href="/mixtape/" class="{% if section == "Mixtape" %}nnc{% else %}nn{% endif %}"{% if section == "Mixtape" %} aria-current="page"{% endif %} data-m="press">Mixtape</a>
+{% else %}<a href="/es/" class="{% if section == "Home" %}nc{% else %}n{% endif %}"{% if section == "Home" %} aria-current="page"{% endif %}>Inicio</a>
+<a href="/blog/" class="{% if section == "Blog" %}nc{% else %}n{% endif %}"{% if section == "Blog" %} aria-current="page"{% endif %}>Blog</a>
+<a href="/es/projects/" class="{% if section == "Projects" %}nc{% else %}n{% endif %}"{% if section == "Projects" %} aria-current="page"{% endif %}>Proyectos</a>
+<a href="/es/experience/" class="{% if section == "Experience" %}nc{% else %}n{% endif %}"{% if section == "Experience" %} aria-current="page"{% endif %}>Experiencia</a>
+<a href="{{ site.resume }}" class="{% if section == "Résumé" %}nc{% else %}n{% endif %}"{% if section == "Résumé" %} aria-current="page"{% endif %}>Currículum</a>
+<a href="/es/contact/" class="{% if section == "Contact" %}nc{% else %}n{% endif %}"{% if section == "Contact" %} aria-current="page"{% endif %}>Contacto</a>
+{% endif %}</nav>{% else %}<nav aria-label="Main" class="nav">
 {% if night %}<a href="/after5/" class="{% if section == "Home" %}nnc{% else %}nn{% endif %}"{% if section == "Home" %} aria-current="page"{% endif %} data-m="press">Home</a>
 <a href="/style/" class="{% if section == "Style" %}nnc{% else %}nn{% endif %}"{% if section == "Style" %} aria-current="page"{% endif %} data-m="press">Style</a>
 <a href="/side-projects/" class="{% if section == "Side projects" %}nnc{% else %}nn{% endif %}"{% if section == "Side projects" %} aria-current="page"{% endif %} data-m="press">Side projects</a>
@@ -50,12 +62,9 @@
 <a href="/experience/" class="{% if section == "Experience" %}nc{% else %}n{% endif %}"{% if section == "Experience" %} aria-current="page"{% endif %}>Experience</a>
 <a href="{{ site.resume }}" class="{% if section == "Résumé" %}nc{% else %}n{% endif %}"{% if section == "Résumé" %} aria-current="page"{% endif %}>Résumé</a>
 <a href="/contact/" class="{% if section == "Contact" %}nc{% else %}n{% endif %}"{% if section == "Contact" %} aria-current="page"{% endif %}>Contact</a>
-{% endif %}</nav>
+{% endif %}</nav>{% endif %}
 {{ content }}
-<footer class="ft"><span>&copy; {{ site.time | date: "%Y" }} {{ site.title }}, New York, NY | <a href="/feed.xml" class="fl">RSS</a> | Hecho en NYC</span>{% if night %}<span>I will never email you asking for money. That's a scam!</span>{% endif %}</footer></div></div>
-<script>
-document.getElementById("today").textContent=new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric",timeZone:"America/New_York"});
-document.querySelectorAll(".pd").forEach(function(d){d.addEventListener("toggle",function(){var f=d.querySelector("iframe");if(d.open)f.src=f.dataset.src;else f.removeAttribute("src")})});
-</script>
+<footer class="ft"><span>&copy; {{ site.time | date: "%Y" }} {{ site.title }}, New York, NY | <a href="/feed.xml" class="fl">RSS</a> | Hecho en NYC</span><span id="punch" class="pn" title="Your time card. It stays on your screen." hidden></span>{% if night %}<span>I will never email you asking for money. That's a scam!</span>{% endif %}</footer></div></div>
+<script src="/js/site.js?v={{ site.time | date: '%s' }}"></script>
 </body>
 </html>

@@ -53,11 +53,20 @@ content:
       - { name: reading, label: Reading, type: string }
       - { name: wearing, label: Wearing, type: string }
   - name: mixtape
-    label: Mixtape
-    type: file
-    path: _data/mixtape.yml
+    label: Mixtapes
+    type: collection
+    path: _mixtapes
+    filename: '{primary}.md'
+    view:
+      fields: [title, date]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
     fields:
-      - { name: name, label: Name, type: string, required: true }
+      - { name: title, label: Name, type: string, required: true, description: "Like January 2027. The newest date plays on the Mixtape page. Older ones stay on the shelf." }
+      - { name: date, label: Date, type: date, required: true }
       - name: side_a
         label: Side A
         type: object
@@ -66,6 +75,7 @@ content:
           - { name: title, label: Song, type: string, required: true }
           - { name: artist, label: Artist, type: string, required: true }
           - { name: link, label: YouTube link, type: string, description: The player and its picture come from the link by itself. }
+          - { name: note, label: Liner note, type: text, description: One line on why this song is on the tape. }
       - name: side_b
         label: Side B
         type: object
@@ -74,3 +84,4 @@ content:
           - { name: title, label: Song, type: string, required: true }
           - { name: artist, label: Artist, type: string, required: true }
           - { name: link, label: YouTube link, type: string, description: The player and its picture come from the link by itself. }
+          - { name: note, label: Liner note, type: text, description: One line on why this song is on the tape. }

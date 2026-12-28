@@ -27,6 +27,7 @@
     sign.style.animation = "np " + x / 60 + "s steps(" + x / 4 + ") infinite";
   }
   function playing(on) {
+    $("np-eq").classList.toggle("on", on);
     label.style.visibility = on ? "visible" : "hidden";
     word.textContent = on ? "Pause" : "Play";
     btn.querySelector("path").setAttribute("d", on ? "M0 0h3.5v12h-3.5zM6.5 0h3.5v12h-3.5z" : "M0 0l10 6-10 6z");
@@ -66,6 +67,18 @@
     if (now === h) hello.hidden = false;
     if (!now.p || !now.p.getPlayerState) return;
     if (now.p.getPlayerState() === 1) now.p.pauseVideo(); else now.p.playVideo();
+  });
+
+  // Liner notes: flip the song over.
+  document.querySelectorAll(".flip").forEach(function (b) {
+    var c = b.closest(".yc").querySelector(".fp"), was = b.textContent;
+    b.addEventListener("click", function () {
+      var on = b.getAttribute("aria-expanded") !== "true";
+      b.setAttribute("aria-expanded", on);
+      b.textContent = on ? "Flip back" : was;
+      c.classList.add("turn");
+      setTimeout(function () { c.classList.toggle("back", on); c.classList.remove("turn"); }, 180);
+    });
   });
 
   window.onYouTubeIframeAPIReady = function () {

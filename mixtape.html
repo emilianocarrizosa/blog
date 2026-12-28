@@ -5,5 +5,4 @@ section: Mixtape
 mode: night
 permalink: /mixtape/
 ---
-<section class="deck" aria-label="Listening to" data-in="0"><div class="dkr"><div class="dkl">{% include player-mixtape.html %}</div></div><figure class="tvb"><img src="/images/site/my-kitchen.jpg" alt="A TV and a laptop both showing a Liked Songs playlist" class="full"><figcaption class="tvc">My Kitchen</figcaption></figure></div></section><main id="main" data-in="1"><h1 class="skip">Mixtape</h1>{% assign t = site.data.mixtape %}<section class="mx"><h2 class="h2n">Side A</h2><div class="mxr">{% for s in t.side_a %}{% include song.html title=s.title artist=s.artist link=s.link %}{% endfor %}</div></section><section class="mx"><h2 class="h2n">Side B</h2><div class="mxr">{% for s in t.side_b %}{% include song.html title=s.title artist=s.artist link=s.link %}{% endfor %}</div></section></main>
-<script src="/js/mixtape.js?v={{ site.time | date: '%s' }}" defer></script>
+{% assign tapes = site.mixtapes | sort: "date" | reverse %}{% assign tape = tapes | first %}{% include tape.html tape=tape %}

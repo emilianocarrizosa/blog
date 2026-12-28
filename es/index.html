@@ -1,0 +1,13 @@
+---
+published: false
+lang: es
+layout: default
+title: Emiliano Carrizosa
+section: Home
+permalink: /es/
+other: /
+---
+{% assign day = "" | split: "" %}{% for p in site.posts %}{% unless site.after5 contains p.category %}{% assign day = day | push: p %}{% endunless %}{% endfor %}
+<section class="hero"><div class="phb"><img src="/images/portrait.webp" alt="Emiliano Carrizosa in a black suit and glasses" class="ph"></div><div class="hi"><h1 class="hh">Hola, soy Emiliano.</h1><p class="hp">Bienvenidos. Escribo sobre lo que estoy construyendo, lo que estoy aprendiendo de tecnología y lo que noto de cómo trabaja la gente en equipo.</p><p class="cr">Graduado en ciencias de la computación, Hunter College. Certificado en CompTIA A+. Mi meta es soporte técnico y después seguridad de aplicaciones.</p><div class="act"><a href="{{ site.resume }}" class="btd">Ver mi currículum</a><a href="/es/after5/" class="out" data-m="go">Sal del turno conmigo</a></div></div></section>
+<div class="cols"><main id="main" class="mc">{% for p in day limit: 4 %}{% if forloop.first %}{% include row-day.html post=p lead=true %}{% else %}{% include row-day.html post=p lead=false %}{% endif %}{% endfor %}</main>
+<aside class="rc"><section class="bx"><h2 class="b1">Experiencia</h2><p class="p"><b>NYC Department of Social Services</b><br>Asistente administrativo, Oficina de la Comisionada, sept. 2026 al presente</p><p class="p"><b>Hunter College Public Safety</b><br>Asociado del Centro de Visitantes, agosto 2024 a sept. 2026</p><p class="p"><b>Evergreen Investments</b><br>Practicante de ingeniería de software, julio a agosto 2024</p></section><section class="bx"><h2 class="b1">Proyectos</h2><p class="p"><a href="/es/projects/" class="l"><b>Hunter Visitors Center Training Simulator</b></a><br>Aplicación de escritorio sin internet que capacita y certifica al personal de recepción. Se usa en Hunter College.</p><p class="p"><a href="/es/projects/" class="l"><b>Laboratorio de redes en casa</b></a><br>Cisco Catalyst 2960-C, VLANs, direcciones IP estáticas. En proceso.</p></section><section class="bx"><h2 class="b1">Contacto</h2><p class="p"><a href="mailto:emiliano.carrizosa@proton.me" class="l">emiliano.carrizosa<wbr>@proton.me</a><br><a href="{{ site.linkedin }}" class="l">LinkedIn</a><br>Inglés y español</p></section></aside></div>

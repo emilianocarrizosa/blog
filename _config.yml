@@ -13,7 +13,12 @@ permalink: /blog/:year/:month/:title/
 plugins: [jekyll-feed, jekyll-sitemap, jekyll-redirect-from]
 feed:
   path: /feed.xml
+collections:
+  mixtapes: { output: true, permalink: "/mixtape/:name/" }
+spanish: false
 defaults:
+  - scope: { path: "", type: mixtapes }
+    values: { layout: tape, mode: night, section: Mixtape }
   - scope: { path: "", type: posts }
     values: { layout: post, section: Blog }
 exclude: [README.md]
