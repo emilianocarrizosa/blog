@@ -40,6 +40,7 @@ content:
       - { name: body, label: Post, type: rich-text }
       - { name: timeline, type: string, hidden: true }
       - { name: project, type: string, hidden: true }
+      - { name: when, label: When (for past projects), type: string, description: "Like October 2025. Shows in place of the date." }
       - { name: big, type: boolean, hidden: true }
       - { name: image_last, type: boolean, hidden: true }
       - { name: rank, type: number, hidden: true }

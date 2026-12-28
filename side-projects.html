@@ -5,4 +5,4 @@ section: Side projects
 mode: night
 permalink: /side-projects/
 ---
-<main id="main"><h1 class="zh">{% include i-list.html %}Side projects</h1>{% for p in site.posts %}{% if p.category == "Side projects" %}{% include listing.html post=p big=true %}{% endif %}{% endfor %}</main>
+<main id="main"><h1 class="zh">{% include i-list.html %}Side projects</h1>{% for p in site.posts %}{% if p.category == "Side projects" %}{% if p.when %}{% include listing.html post=p %}{% else %}{% include listing.html post=p big=true %}{% endif %}{% endif %}{% endfor %}</main>
