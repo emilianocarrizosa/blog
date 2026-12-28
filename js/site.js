@@ -63,7 +63,7 @@
       d.className = "vx";
       d.setAttribute("aria-labelledby", "vxh");
       var mini = '<div class="vm" aria-hidden="true"><div class="vt">Warning!</div><div class="vb"><i class="vi">!</i> YOU HAVE A VIRUS!!!</div></div>';
-      d.innerHTML = '<div class="vs">' + (calm ? "" : mini + mini + mini + mini) + '</div><div class="vw"><div class="vt"><span>Warning!</span><button type="button" class="vc" aria-label="Close">\u00d7</button></div><div class="vb"><i class="vi" aria-hidden="true">!</i><div><p class="x1" id="vxh">YOU HAVE A VIRUS!!!</p><p class="x2">Just kidding. You are now clocking out.</p><p>You\'re being redirected to <b>Emiliano 2.0</b></p></div></div><div class="vp" aria-hidden="true"><span></span></div><div class="vf"><button type="button" class="vk">OK</button><button type="button" class="vn">Cancel</button></div></div>';
+      d.innerHTML = '<div class="vs">' + (calm ? "" : mini + mini + mini + mini) + '</div><div class="vw"><div class="vt"><span>Warning!</span><button type="button" class="vc" aria-label="Close">\u00d7</button></div><div class="vb"><i class="vi" aria-hidden="true">!</i><div><p class="x1" id="vxh">YOU HAVE A VIRUS!!!</p><p class="x2">Just kidding. You are now clocking out.</p><p>You\'re being redirected to <b>Emiliano 2.0</b></p></div><img class="vl" src="/images/site/dont-even-joke-lad.jpg" alt="A baby chick in a flat cap: don\'t even joke lad." width="358" height="297"></div><div class="vp" aria-hidden="true"><span></span></div><div class="vf"><button type="button" class="vk">OK</button><button type="button" class="vn">Cancel</button></div></div>';
       document.body.appendChild(d);
       var stop = function () { clearInterval(t); clear(); back.focus(); };
       d.querySelector(".vk").onclick = function () { clearInterval(t); go(h); };
@@ -87,6 +87,7 @@
       setTimeout(function () { if (seen || !window.HTMLDialogElement) go(a.href); else warn(a.href, a); }, calm ? 0 : seen ? 1400 : 900);
     });
     addEventListener("pageshow", clear);
+    if (!box.get("out")) new Image().src = "/images/site/dont-even-joke-lad.jpg";
   }
 
   // The view counter: one per visit, real number.

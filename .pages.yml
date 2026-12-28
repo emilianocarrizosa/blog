@@ -52,6 +52,18 @@ content:
       - { name: working, label: Working on, type: string, description: Leave any of these empty to hide it. }
       - { name: reading, label: Reading, type: string }
       - { name: wearing, label: Wearing, type: string }
+  - name: style_photos
+    label: Style photos
+    type: file
+    path: _data/style.yml
+    fields:
+      - name: photos
+        label: Photos
+        type: object
+        list: true
+        fields:
+          - { name: image, label: Photo, type: image, required: true }
+          - { name: alt, label: Describe the photo, type: string, description: One short sentence for people who cannot see it. }
   - name: mixtape
     label: Mixtapes
     type: collection
