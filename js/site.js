@@ -54,18 +54,48 @@
     if (w && Date.now() - w.at < 18e5) show(w); else ask(["KNYC", "KLGA", "KJFK"]);
   }
 
-  // Lights out on the way to After 5.
+  // Clocking out: lights off, then a very fake virus warning. Once per visit; after that just the lights.
   if (!night) {
+    var go = function (h) { box.set("out", 1); location.href = h; };
+    var clear = function () { document.querySelectorAll(".lo,.vx").forEach(function (d) { d.remove(); }); };
+    var warn = function (h, back) {
+      var d = document.createElement("dialog"), t, n = 0;
+      d.className = "vx";
+      d.setAttribute("aria-labelledby", "vxh");
+      var mini = '<div class="vm" aria-hidden="true"><div class="vt">Warning!</div><div class="vb"><i class="vi">!</i> YOU HAVE A VIRUS!!!</div></div>';
+      d.innerHTML = '<div class="vs">' + (calm ? "" : mini + mini + mini + mini) + '</div><div class="vw"><div class="vt"><span>Warning!</span><button type="button" class="vc" aria-label="Close">\u00d7</button></div><div class="vb"><i class="vi" aria-hidden="true">!</i><div><p class="x1" id="vxh">YOU HAVE A VIRUS!!!</p><p class="x2">Just kidding. You are now clocking out.</p><p>You\'re being redirected to <b>Emiliano 2.0</b></p></div></div><div class="vp" aria-hidden="true"><span></span></div><div class="vf"><button type="button" class="vk">OK</button><button type="button" class="vn">Cancel</button></div></div>';
+      document.body.appendChild(d);
+      var stop = function () { clearInterval(t); clear(); back.focus(); };
+      d.querySelector(".vk").onclick = function () { clearInterval(t); go(h); };
+      d.querySelector(".vc").onclick = d.querySelector(".vn").onclick = stop;
+      d.addEventListener("cancel", function (e) { e.preventDefault(); stop(); });
+      d.showModal();
+      d.querySelector(".vk").focus();
+      if (calm) return;
+      var bar = d.querySelector(".vp span");
+      t = setInterval(function () { bar.style.width = Math.min(100, ++n * 5) + "%"; if (n > 21) { clearInterval(t); go(h); } }, 200);
+    };
     document.addEventListener("click", function (e) {
       var a = e.target.closest && e.target.closest("a[data-m=go]");
-      if (!a || calm || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var seen = box.get("out");
+      if (calm && seen) return;
       e.preventDefault();
       var d = document.createElement("div");
       d.className = "lo";
       document.body.appendChild(d);
-      setTimeout(function () { location.href = a.href; }, 950);
+      setTimeout(function () { if (seen || !window.HTMLDialogElement) go(a.href); else warn(a.href, a); }, calm ? 0 : seen ? 1400 : 900);
     });
-    addEventListener("pageshow", function () { document.querySelectorAll(".lo").forEach(function (d) { d.remove(); }); });
+    addEventListener("pageshow", clear);
+  }
+
+  // The view counter: one per visit, real number.
+  if ($("views") || !box.get("hit")) {
+    fetch("https://abacus.jasoncameron.dev/" + (box.get("hit") ? "get" : "hit") + "/emilianocar.com/visits").then(function (r) { return r.json(); }).then(function (j) {
+      if (typeof j.value !== "number") return;
+      box.set("hit", 1);
+      if ($("views")) { $("views").querySelector("span").textContent = j.value.toLocaleString("en-US"); $("views").hidden = false; }
+    }).catch(function () {});
   }
 
   // Search.
