@@ -1,0 +1,9 @@
+---
+layout: default
+title: Search
+section: Search
+mode: night
+permalink: /search/
+sitemap: false
+---
+<main id="main"><h1 class="zh">{% include i-list.html %}Search: <b id="sq"></b></h1><div id="sr">{% for p in site.posts %}<div data-s="{{ p.title | append: " " | append: p.category | append: " " | append: p.content | strip_html | downcase | normalize_whitespace | escape }}">{% include listing.html post=p %}</div>{% endfor %}</div><p id="s0" class="znone" hidden>0 results</p></main>

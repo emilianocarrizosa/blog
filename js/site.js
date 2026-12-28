@@ -34,7 +34,8 @@
     var show = function (w) {
       var s = "";
       W.some(function (r) { if (r[0].test(w.d)) { s = es ? " y " + r[2] : " and " + r[1]; return true; } });
-      $("wx").textContent = ". " + w.t + "\u00b0" + s;
+      if ($("wxw")) $("wxw").hidden = false;
+      $("wx").textContent = w.t + "\u00b0" + s;
     };
     var temp = null;
     var ask = function (list) {
@@ -66,6 +67,22 @@
     });
     addEventListener("pageshow", function () { document.querySelectorAll(".lo").forEach(function (d) { d.remove(); }); });
   }
+
+  // Search.
+  if ($("sr")) {
+    var q = (new URLSearchParams(location.search).get("q") || "").trim(), found = 0;
+    $("sq").textContent = q;
+    document.querySelector(".zs input").value = q;
+    document.querySelectorAll("#sr>div").forEach(function (d) { d.hidden = d.dataset.s.indexOf(q.toLowerCase()) < 0; if (!d.hidden) found++; });
+    $("s0").hidden = found > 0;
+  }
+
+  // Say hi: opens an email with your message in it.
+  if ($("hiform")) $("hiform").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = e.target.elements;
+    location.href = "mailto:emiliano.carrizosa@proton.me?subject=" + encodeURIComponent(f.v.value + ": " + document.title.split(" | ")[0]) + "&body=" + encodeURIComponent(f.m.value);
+  });
 
   // Copy my email.
   document.querySelectorAll("[data-copy]").forEach(function (b) {

@@ -5,5 +5,4 @@ section: Side projects
 mode: night
 permalink: /side-projects/
 ---
-<main id="main" data-in="0"><h1 class="skip">Side projects</h1>{% for p in site.posts %}{% if p.category == "Side projects" %}{% assign pic = p.thumb %}{% assign alt = p.thumb_alt %}{% if pic == nil or pic == "" %}{% assign pic = p.image %}{% assign alt = p.image_alt %}{% endif %}{% assign txt = p.summary %}{% if txt == nil or txt == "" %}{% assign txt = p.excerpt | strip_html | strip %}{% endif %}<article class="duo" data-cat="Side"><div class="sSide"><span class="kt">Side projects</span></div>{% if pic and pic != "" %}<div class="duoi"><img src="{{ pic }}" alt="{{ alt | escape }}" class="full"></div>{% endif %}<div class="rb"><h2 class="lhn"><a href="{{ p.url }}" class="tln">{{ p.title | escape }}</a></h2>{% if txt != "" %}<p class="p">{{ txt }}</p>{% endif %}<p class="byn">{{ p.date | date: "%B %-d, %Y" }}</p></div></article>
-{% endif %}{% endfor %}</main>
+<main id="main"><h1 class="zh">{% include i-list.html %}Side projects</h1>{% for p in site.posts %}{% if p.category == "Side projects" %}{% include listing.html post=p big=true %}{% endif %}{% endfor %}</main>

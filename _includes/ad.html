@@ -1,0 +1,1 @@
+<a href="{{ include.to }}" class="zad{% if include.c %} {{ include.c }}{% endif %}"><picture>{% if include.moves %}<source media="(prefers-reduced-motion: reduce)" srcset="/images/ads/{{ include.f }}-still.gif">{% endif %}<img src="/images/ads/{{ include.f }}.gif" alt="{{ include.alt | escape }}" width="468" height="{{ include.h | default: 60 }}"></picture></a>

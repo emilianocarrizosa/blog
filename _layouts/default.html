@@ -27,16 +27,17 @@
 <meta property="og:url" content="{{ page.url | absolute_url }}">
 <meta property="og:image" content="{{ share | absolute_url }}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="{% if night %}#04090a{% else %}#0d2352{% endif %}">
+<meta name="theme-color" content="{% if night %}#111111{% else %}#0d2352{% endif %}">
 <link rel="icon" href="/favicon{% if night %}-night{% endif %}.png" type="image/png">
 <link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }}" href="/feed.xml">
 <link rel="preload" href="/css/roboto-condensed-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/base.css?v={{ site.time | date: '%s' }}">
-<link rel="stylesheet" href="/css/{% if night %}night{% else %}day{% endif %}.css?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="/css/{% if night %}after5{% else %}day{% endif %}.css?v={{ site.time | date: '%s' }}">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="{% if night %}rootn{% else %}root{% endif %}" data-m="page"><div class="tin"><span>New York City. <span id="today">{{ site.time | date: "%A, %B %-d, %Y" }}</span>{% if night %}<span id="wx"></span>{% endif %}</span><span>{% if es %}Estado{% else %}Status{% endif %}: <b id="st" data-on="{% if es %}En mi escritorio{% else %}At the desk{% endif %}" data-off="{% if es %}Fuera de turno{% else %}Off the clock{% endif %}">{% if night %}{% if es %}Fuera de turno{% else %}Off the clock{% endif %}{% else %}{% if es %}En mi escritorio{% else %}At the desk{% endif %}{% endif %}</b>{% if night %}<a href="{% if es %}/es/{% else %}/{% endif %}" class="ck">{% if es %}Volver al turno{% else %}Clock back in{% endif %}</a>{% endif %}{% if site.spanish and page.other %}<a href="{{ page.other }}" class="lg" hreflang="{% if es %}en{% else %}es{% endif %}" lang="{% if es %}en{% else %}es{% endif %}">{% if es %}English{% else %}Español{% endif %}</a>{% endif %}</span></div>
+{% if night %}<div class="rootn" data-m="page">{% include after5.html %}</div>
+{% else %}<div class="{% if night %}rootn{% else %}root{% endif %}" data-m="page"><div class="tin"><span>New York City. <span id="today">{{ site.time | date: "%A, %B %-d, %Y" }}</span>{% if night %}<span id="wx"></span>{% endif %}</span><span>{% if es %}Estado{% else %}Status{% endif %}: <b id="st" data-on="{% if es %}En mi escritorio{% else %}At the desk{% endif %}" data-off="{% if es %}Fuera de turno{% else %}Off the clock{% endif %}">{% if night %}{% if es %}Fuera de turno{% else %}Off the clock{% endif %}{% else %}{% if es %}En mi escritorio{% else %}At the desk{% endif %}{% endif %}</b>{% if night %}<a href="{% if es %}/es/{% else %}/{% endif %}" class="ck">{% if es %}Volver al turno{% else %}Clock back in{% endif %}</a>{% endif %}{% if site.spanish and page.other %}<a href="{{ page.other }}" class="lg" hreflang="{% if es %}en{% else %}es{% endif %}" lang="{% if es %}en{% else %}es{% endif %}">{% if es %}English{% else %}Español{% endif %}</a>{% endif %}</span></div>
 <div class="page"><header class="{% if night %}headn{% else %}head{% endif %}" data-m="head">{% if night %}{% assign tone = "" %}{% if page.url != "/after5/" %}{% case section %}{% when "Style" %}{% assign tone = "Style" %}{% when "Side projects" %}{% assign tone = "Side" %}{% when "Philosophy and life" %}{% assign tone = "Philosophy" %}{% endcase %}{% endif %}<div class="lay" data-m="far"></div><div class="lay" data-m="near"></div><div class="lay" data-m="tone"{% if tone != "" %} data-tone="{{ tone }}"{% endif %}></div>{% endif %}<p class="{% if night %}h1n{% else %}h1{% endif %}"><a href="{% if night %}/after5/{% else %}/{% endif %}" style="display: block">{% include logo.svg %}</a></p><div class="{% if night %}ntg{% else %}tg{% endif %}">{% if night %}Style, side projects, philosophy and life{% else %}Notes on tech, work and people{% endif %}</div></header>
 {% if es %}<nav aria-label="Principal" class="nav">
 {% if night %}<a href="/es/after5/" class="{% if section == "Home" %}nnc{% else %}nn{% endif %}"{% if section == "Home" %} aria-current="page"{% endif %} data-m="press">Inicio</a>
@@ -65,6 +66,6 @@
 {% endif %}</nav>{% endif %}
 {{ content }}
 <footer class="ft"><span>&copy; {{ site.time | date: "%Y" }} {{ site.title }}, New York, NY | <a href="/feed.xml" class="fl">RSS</a> | Hecho en NYC</span><span id="punch" class="pn" title="Your time card. It stays on your screen." hidden></span>{% if night %}<span>I will never email you asking for money. That's a scam!</span>{% endif %}</footer></div></div>
-<script src="/js/site.js?v={{ site.time | date: '%s' }}"></script>
+{% endif %}<script src="/js/site.js?v={{ site.time | date: '%s' }}"></script>
 </body>
 </html>
