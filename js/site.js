@@ -36,13 +36,17 @@
       W.some(function (r) { if (r[0].test(w.d)) { s = es ? " y " + r[2] : " and " + r[1]; return true; } });
       $("wx").textContent = ". " + w.t + "\u00b0" + s;
     };
+    var temp = null;
     var ask = function (list) {
       if (!list.length) return;
       fetch("https://api.weather.gov/stations/" + list[0] + "/observations/latest").then(function (r) { return r.json(); }).then(function (j) {
         var o = j.properties, c = o.temperature.value;
         if (c === null || Date.now() - Date.parse(o.timestamp) > 108e5) throw 0;
-        var w = { t: Math.round(c * 9 / 5 + 32), d: o.textDescription || "", at: Date.now() };
-        box.set("wx", w); show(w);
+        var d = o.textDescription || "";
+        if (temp === null) temp = Math.round(c * 9 / 5 + 32);
+        var w = { t: temp, d: d, at: Date.now() };
+        show(w);
+        if (d) box.set("wx", w); else ask(list.slice(1)); // some stations leave the sky out
       }).catch(function () { ask(list.slice(1)); });
     };
     var w = box.get("wx");
