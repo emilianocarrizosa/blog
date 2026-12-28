@@ -9,4 +9,4 @@ rank: 1
 ---
 For more than twenty years, street vending put me in front of people from every culture and background, and taught me to listen first, adapt quickly, and see each person before their circumstances.
 
-Umm this is kinda awkward, this is supposed to quite literally be the first thing on the homepage but until we get issued neuralinks... im still working on this... come back later plz... :)
+When I look at where I am today, I genuinely cannot map the distance between that pushcart and this moment. What I can tell you is that every successful person I've met along the way shares one thing: they live with intentionality. They place themselves in the driver's seat of their own narrative. That's not privilege — that's practice.
